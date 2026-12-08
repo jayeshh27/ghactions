@@ -18,8 +18,3 @@ jobs:
               run: echo "My event is ${{ github.event_name }}"
             - name: Say hello
               run: echo "Hello, world!"
-            - name: docker build
-              uses: docker/build-push-action@v4
-              with:
-                context: .
-                tags: my-image:latest
