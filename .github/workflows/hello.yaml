@@ -1,6 +1,11 @@
 name: hello
 on:
     workflow_dispatch:
+    push:
+        branches:
+            - main
+            - develop
+            - feature/new_feature
 
 jobs:
     say-hello:
@@ -8,7 +13,7 @@ jobs:
         environment:
             name: production
         steps:
-            - name: Checkout code
-              uses: actions/checkout@v3
+            - name: Print event
+              run: echo "My event is ${{ github.event_name }}"
             - name: Say hello
               run: echo "Hello, world!"
